@@ -6,7 +6,7 @@ export default async function ParametersPage ({ params }) {
   const { groupId } = await params
 
   return (
-    <div className='min-h-screen bg-zinc-200 dark:bg-zinc-600 p-4 flex flex-col items-center relative'>
+    <div className='min-h-screen bg-zinc-100 dark:bg-zinc-500 p-4 flex flex-col items-center relative'>
       <Button
         href={`/groups/${groupId}`}
         rounded='true'

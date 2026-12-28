@@ -6,7 +6,7 @@ export default async function UpdateExpensePage ({ params }) {
   const { groupId } = await params
 
   return (
-    <div className='min-h-screen bg-zinc-200 dark:bg-zinc-600 p-4 flex justify-center items-start relative '>
+    <div className='min-h-screen bg-zinc-100 dark:bg-zinc-500 p-4 flex justify-center items-start relative '>
       <Button href={`/groups/${groupId}`} rounded='true' className='absolute'>
         <ArrowLeftIcon className='size-5 text-white' />
       </Button>

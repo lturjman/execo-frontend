@@ -3,8 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
-  ChevronDownIcon,
-  ChevronUpIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
 } from "@heroicons/react/24/solid";
@@ -60,7 +58,6 @@ export default function Agenda({ groupId }) {
   const members = useSelector((state) => state.members.items);
   const me = useSelector((state) => state.users.me);
 
-  const [isOpen, setIsOpen] = useState(false);
   const [currentDate, setCurrentDate] = useState(
     () => new Date(new Date().getFullYear(), new Date().getMonth(), 1),
   );
@@ -124,154 +121,135 @@ export default function Agenda({ groupId }) {
   }
 
   return (
-    <div className="bg-white dark:bg-zinc-800 rounded-2xl shadow-lg p-4 flex flex-col">
-      <button
-        type="button"
-        onClick={() => setIsOpen((open) => !open)}
-        className="w-full flex items-center gap-2 cursor-pointer text-left"
-      >
-        <span className="text-lg font-semibold text-zinc-800 dark:text-zinc-100 grow">
-          Agenda
-        </span>
-        {isOpen ? (
-          <ChevronUpIcon className="size-5 text-zinc-500 dark:text-zinc-400" />
-        ) : (
-          <ChevronDownIcon className="size-5 text-zinc-500 dark:text-zinc-400" />
-        )}
-      </button>
-
-      {isOpen && (
-        <div className="mt-4 space-y-3">
-          <div className="flex items-center justify-center gap-1">
-            <button
-              type="button"
-              onClick={() => changeMonth(-1)}
-              title="Mois précédent"
-              className="p-1 rounded-full cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-700"
-            >
-              <ChevronLeftIcon className="size-5 text-zinc-500 dark:text-zinc-400" />
-            </button>
-            <div className="flex items-center justify-center min-w-28 rounded-full border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-700/40 px-3 py-1">
-              <select
-                value={month}
-                onChange={(event) => changeMonthSelect(Number(event.target.value))}
-                title="Choisir le mois"
-                className="w-full appearance-none text-center text-sm font-semibold text-zinc-800 dark:text-zinc-100 bg-transparent cursor-pointer hover:text-purple-600 dark:hover:text-purple-300 focus:outline-none"
-              >
-                {MONTHS.map((monthName, index) => (
-                  <option key={monthName} value={index}>
-                    {monthName}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="flex items-center justify-center min-w-16 rounded-full border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-700/40 px-3 py-1">
-              <select
-                value={year}
-                onChange={(event) => changeYearSelect(Number(event.target.value))}
-                title="Choisir l'année"
-                className="w-full appearance-none text-center text-sm font-semibold text-zinc-800 dark:text-zinc-100 bg-transparent cursor-pointer hover:text-purple-600 dark:hover:text-purple-300 focus:outline-none"
-              >
-                {yearOptions.map((yearOption) => (
-                  <option key={yearOption} value={yearOption}>
-                    {yearOption}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <button
-              type="button"
-              onClick={() => changeMonth(1)}
-              title="Mois suivant"
-              className="p-1 rounded-full cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-700"
-            >
-              <ChevronRightIcon className="size-5 text-zinc-500 dark:text-zinc-400" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-7 gap-1">
-            {WEEKDAYS.map((weekday) => (
-              <span
-                key={weekday}
-                className="text-center text-xs font-medium text-zinc-500 dark:text-zinc-400"
-              >
-                {weekday}
-              </span>
+    <div className="w-full max-w-2xl mx-auto space-y-4">
+      <div className="flex items-center justify-center gap-1">
+        <button
+          type="button"
+          onClick={() => changeMonth(-1)}
+          title="Mois précédent"
+          className="p-1 rounded-full cursor-pointer hover:bg-white dark:hover:bg-zinc-800"
+        >
+          <ChevronLeftIcon className="size-5 text-zinc-500 dark:text-zinc-400" />
+        </button>
+        <div className="flex items-center justify-center min-w-28 rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-1 shadow-sm">
+          <select
+            value={month}
+            onChange={(event) => changeMonthSelect(Number(event.target.value))}
+            title="Choisir le mois"
+            className="w-full appearance-none text-center text-sm font-semibold text-zinc-800 dark:text-zinc-100 bg-transparent cursor-pointer hover:text-purple-600 dark:hover:text-purple-300 focus:outline-none"
+          >
+            {MONTHS.map((monthName, index) => (
+              <option key={monthName} value={index}>
+                {monthName}
+              </option>
             ))}
-          </div>
-
-          <div className="grid grid-cols-7 gap-1">
-            {cells.map((cell) => {
-              if (!cell.day) {
-                return <div key={cell.key} className="min-h-[48px]" />;
-              }
-              const isToday = cell.key === todayKey;
-              const dayEvents = eventsByDay.get(cell.key) || [];
-              const dayDots = [
-                ...new Set(dayEvents.map((event) => getEventType(event.type).dot)),
-              ].slice(0, 3);
-
-              return (
-                <button
-                  key={cell.key}
-                  type="button"
-                  onClick={() => setSelectedDay(cell.key)}
-                  title="Voir le jour"
-                  className={`rounded-md border p-1 min-h-[48px] cursor-pointer transition flex flex-col items-center justify-center gap-0.5 ${
-                    isToday
-                      ? "bg-purple-50 dark:bg-purple-900/30 ring-1 ring-purple-300 border-purple-200 dark:border-purple-700"
-                      : "border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-700/40"
-                  }`}
-                >
-                  <span
-                    className={`text-xs font-medium ${
-                      isToday
-                        ? "text-purple-700 dark:text-purple-300"
-                        : "text-zinc-600 dark:text-zinc-300"
-                    }`}
-                  >
-                    {cell.day}
-                  </span>
-                  {dayDots.length > 0 && (
-                    <div className="flex items-center gap-0.5">
-                      {dayDots.map((dotClass) => (
-                        <span
-                          key={dotClass}
-                          className={`size-2 rounded-full ${dotClass}`}
-                        />
-                      ))}
-                    </div>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          <p className="text-xs text-zinc-500 dark:text-zinc-400 text-center">
-            Cliquez sur un jour pour voir ou ajouter un événement.
-          </p>
-
-          {selectedDay && (
-            <DayModal
-              dayKey={selectedDay}
-              groupId={groupId}
-              currentMember={currentMember}
-              events={events}
-              members={members}
-              onDelete={setDeleteEvent}
-              onClose={() => setSelectedDay(null)}
-            />
-          )}
-
-          {deleteEvent && (
-            <AgendaRemove
-              groupId={groupId}
-              event={deleteEvent}
-              open
-              onClose={() => setDeleteEvent(null)}
-            />
-          )}
+          </select>
         </div>
+        <div className="flex items-center justify-center min-w-16 rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-1 shadow-sm">
+          <select
+            value={year}
+            onChange={(event) => changeYearSelect(Number(event.target.value))}
+            title="Choisir l'année"
+            className="w-full appearance-none text-center text-sm font-semibold text-zinc-800 dark:text-zinc-100 bg-transparent cursor-pointer hover:text-purple-600 dark:hover:text-purple-300 focus:outline-none"
+          >
+            {yearOptions.map((yearOption) => (
+              <option key={yearOption} value={yearOption}>
+                {yearOption}
+              </option>
+            ))}
+          </select>
+        </div>
+        <button
+          type="button"
+          onClick={() => changeMonth(1)}
+          title="Mois suivant"
+          className="p-1 rounded-full cursor-pointer hover:bg-white dark:hover:bg-zinc-800"
+        >
+          <ChevronRightIcon className="size-5 text-zinc-500 dark:text-zinc-400" />
+        </button>
+      </div>
+
+      <div className="grid grid-cols-7 gap-1">
+        {WEEKDAYS.map((weekday) => (
+          <span
+            key={weekday}
+            className="text-center text-xs font-medium text-zinc-500 dark:text-zinc-400"
+          >
+            {weekday}
+          </span>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-7 gap-1">
+        {cells.map((cell) => {
+          if (!cell.day) {
+            return <div key={cell.key} className="min-h-[48px]" />;
+          }
+          const isToday = cell.key === todayKey;
+          const dayEvents = eventsByDay.get(cell.key) || [];
+          const dayDots = [
+            ...new Set(dayEvents.map((event) => getEventType(event.type).dot)),
+          ].slice(0, 3);
+
+          return (
+            <button
+              key={cell.key}
+              type="button"
+              onClick={() => setSelectedDay(cell.key)}
+              title="Voir le jour"
+              className={`rounded-md border p-1 min-h-[48px] cursor-pointer transition flex flex-col items-center justify-center gap-0.5 ${
+                isToday
+                  ? "bg-purple-50 dark:bg-purple-900/30 ring-1 ring-purple-300 border-purple-200 dark:border-purple-700"
+                  : "bg-white dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 shadow-sm hover:bg-zinc-50 dark:hover:bg-zinc-700"
+              }`}
+            >
+              <span
+                className={`text-xs font-medium ${
+                  isToday
+                    ? "text-purple-700 dark:text-purple-300"
+                    : "text-zinc-600 dark:text-zinc-300"
+                }`}
+              >
+                {cell.day}
+              </span>
+              {dayDots.length > 0 && (
+                <div className="flex items-center gap-0.5">
+                  {dayDots.map((dotClass) => (
+                    <span
+                      key={dotClass}
+                      className={`size-2 rounded-full ${dotClass}`}
+                    />
+                  ))}
+                </div>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      <p className="text-xs text-zinc-500 dark:text-zinc-400 text-center">
+        Cliquez sur un jour pour voir ou ajouter un événement.
+      </p>
+
+      {selectedDay && (
+        <DayModal
+          dayKey={selectedDay}
+          groupId={groupId}
+          currentMember={currentMember}
+          events={events}
+          members={members}
+          onDelete={setDeleteEvent}
+          onClose={() => setSelectedDay(null)}
+        />
+      )}
+
+      {deleteEvent && (
+        <AgendaRemove
+          groupId={groupId}
+          event={deleteEvent}
+          open
+          onClose={() => setDeleteEvent(null)}
+        />
       )}
     </div>
   );

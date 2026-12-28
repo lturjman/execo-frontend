@@ -1,14 +1,14 @@
 export const PIE_COLORS = [
-  '#ba80f8',
-  '#e17c55',
-  '#e0bed3',
-  '#e9e577',
-  '#a7bada',
-  '#80ba9d',
-  '#a97e6e',
-  '#c4bef1',
-  '#e8b379',
-  '#62e8a5'
+  '#8b5cf6',
+  '#f97316',
+  '#0ea5e9',
+  '#10b981',
+  '#ec4899',
+  '#eab308',
+  '#6366f1',
+  '#ef4444',
+  '#14b8a6',
+  '#84cc16'
 ]
 
 export const UNCATEGORIZED_LABEL = 'Sans catégorie'

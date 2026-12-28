@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { ChevronDownIcon, ChevronUpIcon } from '@heroicons/react/24/solid'
 
 import { fetchMembers } from '@/lib/store/slices/members'
 import { fetchMe } from '@/lib/store/slices/users'
@@ -21,7 +20,6 @@ export default function Lists ({ groupId }) {
   const members = useSelector((state) => state.members.items)
   const me = useSelector((state) => state.users.me)
 
-  const [isOpen, setIsOpen] = useState(false)
   const [activeListId, setActiveListId] = useState(null)
   const [showNewListInput, setShowNewListInput] = useState(false)
   const [editingListId, setEditingListId] = useState(null)
@@ -54,10 +52,6 @@ export default function Lists ({ groupId }) {
     prevItemCountRef.current = currentCount
   }, [activeList?.items.length])
 
-  function toggleOpen () {
-    setIsOpen((open) => !open)
-  }
-
   function handleListCreated (list) {
     if (list?._id) setActiveListId(list._id)
     setShowNewListInput(false)
@@ -66,6 +60,7 @@ export default function Lists ({ groupId }) {
   function handleSelectList (listId) {
     setActiveListId(listId)
     setEditingItemId(null)
+    setShowNewListInput(false)
   }
 
   function handleStartEditList (list) {
@@ -91,68 +86,48 @@ export default function Lists ({ groupId }) {
   }
 
   return (
-    <div className='bg-white dark:bg-zinc-800 rounded-2xl shadow-lg p-4 flex flex-col'>
-      <button
-        type='button'
-        onClick={toggleOpen}
-        className='w-full flex items-center gap-2 cursor-pointer text-left'
-      >
-        <span className='text-lg font-semibold text-zinc-800 dark:text-zinc-100 grow'>
-          Listes
-        </span>
-        {isOpen
-          ? (
-            <ChevronUpIcon className='size-5 text-zinc-500 dark:text-zinc-400' />
-            )
-          : (
-            <ChevronDownIcon className='size-5 text-zinc-500 dark:text-zinc-400' />
-            )}
-      </button>
+    <div className='w-full space-y-4'>
+      {lists.length === 0 && !showNewListInput
+        ? (
+          <EmptyListState onCreate={() => setShowNewListInput(true)} />
+          )
+        : null}
 
-      {isOpen && (
-        <div className='mt-4'>
-          {lists.length === 0 && !showNewListInput
-            ? (
-              <EmptyListState onCreate={() => setShowNewListInput(true)} />
-              )
-            : null}
+      {lists.length > 0 && (
+        <ListTabs
+          lists={lists}
+          activeListId={activeListId}
+          onSelect={handleSelectList}
+          onToggleCreate={() => setShowNewListInput((v) => !v)}
+          colors={LIST_COLORS}
+        />
+      )}
 
-          {lists.length > 0 && (
-            <ListTabs
-              lists={lists}
-              activeListId={activeListId}
-              onSelect={handleSelectList}
-              onToggleCreate={() => setShowNewListInput((v) => !v)}
-              colors={LIST_COLORS}
-            />
-          )}
+      {showNewListInput && (
+        <ListCreate
+          groupId={groupId}
+          currentMember={currentMember}
+          onCreated={handleListCreated}
+          onCancel={() => setShowNewListInput(false)}
+        />
+      )}
 
-          {showNewListInput && (
-            <ListCreate
-              groupId={groupId}
-              currentMember={currentMember}
-              onCreated={handleListCreated}
-            />
-          )}
-
-          {activeList && (
-            <ActiveListCard
-              groupId={groupId}
-              list={activeList}
-              colors={LIST_COLORS}
-              editingListId={editingListId}
-              onStartEditList={handleStartEditList}
-              onCancelEditList={handleCancelEditList}
-              onListDeleted={handleListDeleted}
-              listEndRef={listEndRef}
-              editingItemId={editingItemId}
-              editItemText={editItemText}
-              onEditItemTextChange={setEditItemText}
-              onStartEditItem={handleStartEditItem}
-              onCancelEditItem={handleCancelEditItem}
-            />
-          )}
-        </div>
+      {activeList && !showNewListInput && (
+        <ActiveListCard
+          groupId={groupId}
+          list={activeList}
+          colors={LIST_COLORS}
+          editingListId={editingListId}
+          onStartEditList={handleStartEditList}
+          onCancelEditList={handleCancelEditList}
+          onListDeleted={handleListDeleted}
+          listEndRef={listEndRef}
+          editingItemId={editingItemId}
+          editItemText={editItemText}
+          onEditItemTextChange={setEditItemText}
+          onStartEditItem={handleStartEditItem}
+          onCancelEditItem={handleCancelEditItem}
+        />
       )}
     </div>
   )

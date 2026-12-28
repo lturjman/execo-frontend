@@ -17,7 +17,8 @@ export default function ItemUpdate ({
 }) {
   const dispatch = useDispatch()
 
-  function handleToggle () {
+  function handleToggle (e) {
+    e.stopPropagation()
     dispatch(
       updateItem({
         groupId,
@@ -48,15 +49,21 @@ export default function ItemUpdate ({
       <form
         onSubmit={handleUpdateItem}
         onClick={(e) => e.stopPropagation()}
-        className='flex items-center gap-1 grow'
+        className='flex items-center gap-2 grow min-w-0'
       >
         <input
           type='text'
           value={editText}
           onChange={(e) => onEditTextChange(e.target.value)}
           onBlur={handleUpdateItem}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') {
+              e.preventDefault()
+              onCancelEdit()
+            }
+          }}
           autoFocus
-          className='grow min-w-0 px-2 py-1 text-sm rounded bg-white/80 dark:bg-zinc-800/80 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-1 focus:ring-purple-400'
+          className='grow min-w-0 px-2.5 py-1.5 text-sm rounded-lg border border-purple-200 dark:border-purple-700 bg-white dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-purple-400'
         />
       </form>
     )
@@ -67,13 +74,15 @@ export default function ItemUpdate ({
       <button
         type='button'
         onClick={handleToggle}
-        className={`shrink-0 size-5 rounded border-2 flex items-center justify-center cursor-pointer transition-colors ${
+        aria-label={item.checked ? 'Décocher' : 'Cocher'}
+        aria-pressed={item.checked}
+        className={`shrink-0 size-6 rounded-lg border-2 flex items-center justify-center cursor-pointer transition-all ${
           item.checked
             ? `${colors.check} border-current bg-current/10`
-            : 'border-zinc-300 dark:border-zinc-600 hover:border-zinc-400 dark:hover:border-zinc-500'
+            : 'border-zinc-300 dark:border-zinc-600 hover:border-purple-400 dark:hover:border-purple-500 hover:bg-purple-50 dark:hover:bg-purple-900/30 bg-white dark:bg-zinc-800'
         }`}
       >
-        {item.checked && <CheckIcon className='size-3 text-current' />}
+        {item.checked && <CheckIcon className='size-3.5 stroke-[3]' />}
       </button>
 
       <span
@@ -81,10 +90,11 @@ export default function ItemUpdate ({
           e.stopPropagation()
           onStartEdit(item)
         }}
-        className={`grow text-sm break-words cursor-pointer ${
+        title='Cliquer pour modifier'
+        className={`grow text-sm leading-6 break-words cursor-text ${
           item.checked
             ? 'line-through text-zinc-400 dark:text-zinc-500'
-            : 'text-zinc-800 dark:text-zinc-200'
+            : 'text-zinc-800 dark:text-zinc-100'
         }`}
       >
         {item.text}

@@ -8,6 +8,7 @@ export default function Button ({
   rounded,
   className,
   href,
+  type,
   disabled,
   loading
 }) {
@@ -27,13 +28,14 @@ export default function Button ({
     )
   }
 
-  const isLoading = disabled || loading
+  const isLoading = Boolean(loading)
 
   return (
     <button
+      type={type}
       onClick={onClick}
       className={getClassName()}
-      disabled={isLoading}
+      disabled={disabled || isLoading}
       aria-busy={isLoading}
     >
       {isLoading && <ArrowPathIcon className='w-4 h-4 animate-spin mr-2' />}

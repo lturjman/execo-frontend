@@ -30,12 +30,12 @@ export default function groupParameters() {
     <div className=" dark:bg-zinc-800 bg-white rounded-2xl shadow-lg space-y-4">
       {group && (
         <div>
-          <div className=" flex h-[25vh] overflow-hidden justify-center">
+          <div className="relative h-[25vh] w-full overflow-hidden">
             <Image
               src={getGroupImage(group.imageUrl)}
               alt={`Image de groupe ${group.name}`}
-              width={1000}
-              height={500}
+              fill
+              sizes="(max-width: 1024px) 100vw, 1024px"
               className="object-cover"
               priority
             />
