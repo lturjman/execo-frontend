@@ -8,7 +8,7 @@ import {
 
 export default function EmptyListState({ onCreate }) {
   return (
-    <div className="rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-900/30 px-6 py-10 text-center">
+    <div className="rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800/60 px-6 py-10 text-center">
       <div className="mx-auto mb-4 size-14 rounded-2xl bg-purple-100 dark:bg-purple-900/40 flex items-center justify-center">
         <ListBulletIcon className="size-7 text-purple-600 dark:text-purple-300" />
       </div>

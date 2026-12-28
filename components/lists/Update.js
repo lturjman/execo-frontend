@@ -41,7 +41,7 @@ export default function ListUpdate ({ groupId, list, onDone }) {
           }
         }}
         autoFocus
-        className='grow min-w-0 px-3 py-1.5 text-base font-bold rounded-lg border border-purple-200 dark:border-purple-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-purple-400'
+        className='grow min-w-0 px-3 py-1.5 text-base font-bold rounded-lg border border-purple-200 dark:border-purple-500/50 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-purple-400 dark:focus:ring-purple-500/60'
       />
     </form>
   )

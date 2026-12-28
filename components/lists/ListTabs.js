@@ -30,8 +30,8 @@ export default function ListTabs ({
             <span
               className={`text-[11px] px-1.5 py-0.5 rounded-full leading-none ${
                 isActive
-                  ? 'bg-white/20 text-white'
-                  : 'bg-zinc-100 dark:bg-zinc-700 text-zinc-500 dark:text-zinc-300'
+                  ? 'bg-white/20 text-white dark:bg-black/25'
+                  : 'bg-zinc-100 dark:bg-zinc-700/80 text-zinc-500 dark:text-zinc-300'
               }`}
             >
               {done}/{total}
@@ -43,7 +43,7 @@ export default function ListTabs ({
       <button
         type='button'
         onClick={onToggleCreate}
-        className='inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-600 text-zinc-500 dark:text-zinc-400 hover:border-purple-400 hover:text-purple-600 dark:hover:border-purple-500 dark:hover:text-purple-300 cursor-pointer transition-colors shrink-0 text-sm'
+        className='inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-600 text-zinc-500 dark:text-zinc-400 hover:border-purple-400 hover:text-purple-600 dark:hover:border-purple-500 dark:hover:text-purple-300 dark:hover:bg-purple-950/30 cursor-pointer transition-colors shrink-0 text-sm'
         title='Nouvelle liste'
       >
         <PlusIcon className='size-4' />

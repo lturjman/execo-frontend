@@ -49,8 +49,8 @@ function SortableItemRow ({
       }}
       className={`group flex items-center gap-2 rounded-xl px-2.5 py-2 transition-all border ${
         isSelected
-          ? 'bg-white/80 dark:bg-zinc-800/80 border-purple-200 dark:border-purple-800 shadow-sm'
-          : 'bg-white/40 dark:bg-zinc-900/20 border-transparent hover:border-zinc-200 dark:hover:border-zinc-700 hover:bg-white/70 dark:hover:bg-zinc-800/50'
+          ? 'bg-white/80 dark:bg-zinc-700/60 border-purple-200 dark:border-purple-500/50 shadow-sm'
+          : 'bg-white/40 dark:bg-zinc-900/50 border-transparent dark:border-zinc-700/50 hover:border-zinc-200 dark:hover:border-zinc-600 hover:bg-white/70 dark:hover:bg-zinc-900/80'
       } ${isDropTarget ? 'ring-2 ring-purple-400 ring-offset-1 ring-offset-transparent' : ''} ${
         isDragging ? 'opacity-40 scale-[0.99]' : ''
       }`}
@@ -61,7 +61,7 @@ function SortableItemRow ({
         onClick={(event) => event.stopPropagation()}
         title='Glisser pour réorganiser'
         aria-label='Glisser pour réorganiser'
-        className='shrink-0 cursor-grab active:cursor-grabbing text-zinc-300 dark:text-zinc-600 hover:text-zinc-500 dark:hover:text-zinc-300 transition-colors touch-none'
+        className='shrink-0 cursor-grab active:cursor-grabbing text-zinc-300 dark:text-zinc-500 hover:text-zinc-500 dark:hover:text-zinc-200 transition-colors touch-none'
       >
         <ArrowsPointingOutIcon className='size-4' />
       </button>
@@ -138,7 +138,7 @@ export default function ItemList ({
 
   return (
     <>
-      <div className='mb-4 rounded-xl bg-white/60 dark:bg-zinc-900/30 border border-white/70 dark:border-zinc-800 p-3'>
+      <div className='mb-4 rounded-xl bg-white/60 dark:bg-zinc-900/50 border border-white/70 dark:border-zinc-700/60 p-3'>
         <div className='flex items-center justify-between gap-3 mb-2'>
           <p className='text-xs font-medium text-zinc-600 dark:text-zinc-300'>
             Progression
@@ -201,7 +201,7 @@ export default function ItemList ({
               {item.checked && index > 0 && !sortedItems[index - 1].checked && (
                 <div className='flex items-center gap-2 pt-1'>
                   <div className='h-px grow bg-zinc-200 dark:bg-zinc-700' />
-                  <span className='inline-flex items-center gap-1 text-[11px] font-medium text-zinc-400 dark:text-zinc-500'>
+                  <span className='inline-flex items-center gap-1 text-[11px] font-medium text-zinc-400 dark:text-zinc-400'>
                     <CheckCircleIcon className='size-3.5' />
                     Terminés
                   </span>

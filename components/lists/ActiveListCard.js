@@ -54,7 +54,7 @@ export default function ActiveListCard ({
                   <h3 className='text-lg font-bold text-zinc-900 dark:text-zinc-100 truncate'>
                     {list.title}
                   </h3>
-                  <PencilSquareIcon className='size-4 text-zinc-400 group-hover:text-purple-500 transition-colors shrink-0' />
+                  <PencilSquareIcon className='size-4 text-zinc-400 group-hover:text-purple-500 dark:group-hover:text-purple-400 transition-colors shrink-0' />
                 </button>
                 <p className='mt-1 text-xs text-zinc-500 dark:text-zinc-400'>
                   {totalCount === 0
@@ -74,11 +74,11 @@ export default function ActiveListCard ({
           <button
             type='button'
             onClick={() => setShowDeleteModal(true)}
-            className='inline-flex items-center justify-center size-9 rounded-lg border border-transparent hover:border-red-200 hover:bg-red-50 dark:hover:border-red-900/50 dark:hover:bg-red-950/30 cursor-pointer transition-colors'
+            className='inline-flex items-center justify-center size-9 rounded-lg border border-transparent hover:border-red-200 hover:bg-red-50 dark:hover:border-red-900/60 dark:hover:bg-red-950/40 cursor-pointer transition-colors'
             title='Supprimer la liste'
             aria-label='Supprimer la liste'
           >
-            <TrashIcon className='size-4 text-red-500' />
+            <TrashIcon className='size-4 text-red-500 dark:text-red-400' />
           </button>
         </div>
       </div>

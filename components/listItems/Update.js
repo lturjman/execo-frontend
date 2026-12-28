@@ -63,7 +63,7 @@ export default function ItemUpdate ({
             }
           }}
           autoFocus
-          className='grow min-w-0 px-2.5 py-1.5 text-sm rounded-lg border border-purple-200 dark:border-purple-700 bg-white dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-purple-400'
+          className='grow min-w-0 px-2.5 py-1.5 text-sm rounded-lg border border-purple-200 dark:border-purple-500/60 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-purple-400 dark:focus:ring-purple-500/50'
         />
       </form>
     )
@@ -79,7 +79,7 @@ export default function ItemUpdate ({
         className={`shrink-0 size-6 rounded-lg border-2 flex items-center justify-center cursor-pointer transition-all ${
           item.checked
             ? `${colors.check} border-current bg-current/10`
-            : 'border-zinc-300 dark:border-zinc-600 hover:border-purple-400 dark:hover:border-purple-500 hover:bg-purple-50 dark:hover:bg-purple-900/30 bg-white dark:bg-zinc-800'
+            : 'border-zinc-300 dark:border-zinc-500 hover:border-purple-400 dark:hover:border-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/30 bg-white dark:bg-zinc-900'
         }`}
       >
         {item.checked && <CheckIcon className='size-3.5 stroke-[3]' />}
@@ -93,7 +93,7 @@ export default function ItemUpdate ({
         title='Cliquer pour modifier'
         className={`grow text-sm leading-6 break-words cursor-text ${
           item.checked
-            ? 'line-through text-zinc-400 dark:text-zinc-500'
+            ? 'line-through text-zinc-400 dark:text-zinc-400'
             : 'text-zinc-800 dark:text-zinc-100'
         }`}
       >

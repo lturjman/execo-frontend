@@ -29,7 +29,7 @@ export default function ItemRemove ({ groupId, listId, itemId, visible }) {
         disabled={loading}
         title='Supprimer cet élément'
         aria-label='Supprimer cet élément'
-        className='p-1.5 rounded-lg cursor-pointer text-red-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors disabled:opacity-30'
+        className='p-1.5 rounded-lg cursor-pointer text-red-400 hover:text-red-600 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-950/50 transition-colors disabled:opacity-30'
       >
         <TrashIcon className='size-4' />
       </button>
