@@ -31,7 +31,7 @@ export default function NoteCreate({ groupId, currentMember }) {
         value={message}
         onChange={(e) => setMessage(e.target.value)}
         placeholder="Ajouter un post-it..."
-        className="px-4 appearance-none grow p-2.5 focus:border rounded-full bg-zinc-100 text-zinc-800 focus:outline-none focus:ring-1 focus:ring-purple-400 focus:border-purple-400 dark:bg-zinc-600 dark:text-zinc-200"
+        className="px-4 appearance-none grow p-2.5 rounded-lg bg-white border border-zinc-200 dark:border-zinc-700 text-zinc-800 focus:outline-none focus:ring-1 focus:ring-purple-400 focus:border-purple-400 dark:bg-zinc-800 dark:text-zinc-200"
       />
       <Button rounded="true" loading={loading}>
         <CheckIcon className="size-5 text-white" />
