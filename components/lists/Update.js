@@ -10,7 +10,10 @@ export default function ListUpdate ({ groupId, list, onDone }) {
 
   async function handleUpdateList (e) {
     e.preventDefault()
-    if (!title.trim()) return
+    if (!title.trim()) {
+      onDone()
+      return
+    }
     await dispatch(
       updateList({
         groupId,
@@ -23,15 +26,22 @@ export default function ListUpdate ({ groupId, list, onDone }) {
   return (
     <form
       onSubmit={handleUpdateList}
-      className='flex items-center gap-1 grow min-w-0'
+      onClick={(e) => e.stopPropagation()}
+      className='flex items-center gap-2 grow min-w-0'
     >
       <input
         type='text'
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         onBlur={handleUpdateList}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') {
+            e.preventDefault()
+            onDone()
+          }
+        }}
         autoFocus
-        className='grow min-w-0 px-1 py-0.5 text-sm font-bold rounded bg-white/80 dark:bg-zinc-800/80 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-1 focus:ring-purple-400'
+        className='grow min-w-0 px-3 py-1.5 text-base font-bold rounded-lg border border-purple-200 dark:border-purple-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-purple-400'
       />
     </form>
   )

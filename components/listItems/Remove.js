@@ -16,8 +16,10 @@ export default function ItemRemove ({ groupId, listId, itemId, visible }) {
 
   return (
     <div
-      className={`flex items-center gap-1 transition-opacity shrink-0 ${
-        visible ? 'opacity-100' : 'opacity-0 pointer-events-none'
+      className={`flex items-center transition-opacity shrink-0 ${
+        visible
+          ? 'opacity-100'
+          : 'opacity-0 group-hover:opacity-100 focus-within:opacity-100 pointer-events-none group-hover:pointer-events-auto'
       }`}
     >
       <button
@@ -25,7 +27,9 @@ export default function ItemRemove ({ groupId, listId, itemId, visible }) {
         onMouseDown={(e) => e.preventDefault()}
         onClick={handleDeleteItem}
         disabled={loading}
-        className='cursor-pointer text-red-400 hover:text-red-600 disabled:opacity-30'
+        title='Supprimer cet élément'
+        aria-label='Supprimer cet élément'
+        className='p-1.5 rounded-lg cursor-pointer text-red-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors disabled:opacity-30'
       >
         <TrashIcon className='size-4' />
       </button>

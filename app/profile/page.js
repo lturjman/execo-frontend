@@ -5,7 +5,7 @@ import { ArrowLeftIcon } from '@heroicons/react/24/solid'
 
 export default async function ProfilePage () {
   return (
-    <div className='flex items-center justify-center min-h-screen p-4 bg-zinc-200 dark:bg-zinc-600'>
+    <div className='flex items-center justify-center min-h-screen p-4 bg-zinc-100 dark:bg-zinc-500'>
       <Button href='/groups' rounded='true' className='absolute top-4 left-4'>
         <ArrowLeftIcon className='size-5 text-white' />
       </Button>

@@ -1,37 +1,44 @@
-"use client";
+'use client'
 
-import { PlusIcon } from "@heroicons/react/24/solid";
-import { useState } from "react";
-import { useDispatch } from "react-redux";
-import { addItem } from "@/lib/store/slices/lists";
+import { PlusIcon } from '@heroicons/react/24/solid'
+import { useState } from 'react'
+import { useDispatch } from 'react-redux'
+import { addItem } from '@/lib/store/slices/lists'
 
-export default function ItemCreate({ groupId, listId, colors }) {
-  const dispatch = useDispatch();
-  const [text, setText] = useState("");
+export default function ItemCreate ({ groupId, listId, colors }) {
+  const dispatch = useDispatch()
+  const [text, setText] = useState('')
 
-  async function handleAddItem(e) {
-    e.preventDefault();
-    if (!text.trim() || !listId) return;
-    await dispatch(addItem({ groupId, listId, text: text.trim() }));
-    setText("");
+  async function handleAddItem (e) {
+    e.preventDefault()
+    if (!text.trim() || !listId) return
+    const value = text.trim()
+    await dispatch(addItem({ groupId, listId, text: value }))
+    setText('')
   }
 
   return (
-    <form onSubmit={handleAddItem} className="flex items-center gap-2">
+    <form
+      onSubmit={handleAddItem}
+      className='flex items-center gap-2 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 p-1.5 shadow-sm focus-within:ring-2 focus-within:ring-purple-400 focus-within:border-purple-300 transition-shadow'
+    >
+      <div className='pl-2.5 shrink-0 text-purple-500'>
+        <PlusIcon className='size-5' />
+      </div>
       <input
-        type="text"
+        type='text'
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="Ajouter un élément dans la liste..."
-        className="px-3 grow py-1.5 text-sm rounded-full bg-white/60 dark:bg-zinc-800/60 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-1 focus:ring-purple-400"
+        placeholder='Ajouter un élément (Entrée pour valider)...'
+        className='grow min-w-0 py-1.5 px-1 text-sm bg-transparent text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none'
       />
       <button
-        type="submit"
+        type='submit'
         disabled={!text.trim()}
-        className="cursor-pointer opacity-80 hover:opacity-100 disabled:opacity-30 disabled:cursor-not-allowed transition-opacity"
+        className='shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold text-white bg-purple-600 hover:bg-purple-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer'
       >
-        <PlusIcon className={`size-5 ${colors.icon}`} />
+        Ajouter
       </button>
     </form>
-  );
+  )
 }

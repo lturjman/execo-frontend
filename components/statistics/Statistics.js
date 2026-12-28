@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/solid";
+import { ChevronDownIcon } from "@heroicons/react/24/solid";
 
 import { fetchExpenses } from "@/lib/store/slices/expenses";
 import { amountToCurrency } from "@/utils/amountToCurrency";
@@ -26,7 +26,6 @@ export default function Statistics({ groupId }) {
     () => allExpenses.filter((expense) => expense.kind !== "refund"),
     [allExpenses],
   );
-  const [isOpen, setIsOpen] = useState(false);
   const [view, setView] = useState("total");
   const [selectedMonth, setSelectedMonth] = useState(null);
 
@@ -91,135 +90,116 @@ export default function Statistics({ groupId }) {
   const centerLabel = view === "month" ? monthLabel(selectedMonth) : "Depuis la création";
 
   return (
-    <div className="bg-white dark:bg-zinc-800 rounded-2xl shadow-lg p-4 flex flex-col">
-      <button
-        type="button"
-        onClick={() => setIsOpen((open) => !open)}
-        className="w-full flex items-center gap-2 cursor-pointer text-left"
-      >
-        <span className="text-lg font-semibold text-zinc-800 dark:text-zinc-100 grow">
-          Statistiques
-        </span>
-        {isOpen ? (
-          <ChevronUpIcon className="size-5 text-zinc-500 dark:text-zinc-400" />
-        ) : (
-          <ChevronDownIcon className="size-5 text-zinc-500 dark:text-zinc-400" />
-        )}
-      </button>
+    <div className="w-full max-w-xl mx-auto space-y-4">
+      {expenses.length === 0 ? (
+        <p className="text-center text-zinc-500 italic dark:text-zinc-400">
+          Aucune dépense pour le moment.
+        </p>
+      ) : (
+        <>
+          <div className="flex rounded-xl bg-zinc-100 dark:bg-zinc-700 p-1">
+            <button
+              type="button"
+              onClick={() => setView("total")}
+              className={`flex-1 rounded-lg py-1.5 text-sm font-medium transition ${
+                view === "total"
+                  ? "bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-100 shadow"
+                  : "text-zinc-500 dark:text-zinc-400"
+              }`}
+            >
+              Total
+            </button>
+            <button
+              type="button"
+              onClick={() => setView("month")}
+              className={`flex-1 rounded-lg py-1.5 text-sm font-medium transition ${
+                view === "month"
+                  ? "bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-100 shadow"
+                  : "text-zinc-500 dark:text-zinc-400"
+              }`}
+            >
+              Par mois
+            </button>
+          </div>
 
-      {isOpen && (
-        <div className="mt-4 space-y-4">
-          {expenses.length === 0 ? (
+          {view === "month" && months.length > 0 && (
+            <div>
+              <label htmlFor="month-select" className="sr-only">
+                Choisir le mois à afficher
+              </label>
+              <div className="relative">
+                <select
+                  id="month-select"
+                  value={selectedMonth || ""}
+                  onChange={(e) => setSelectedMonth(e.target.value)}
+                  className="w-full appearance-none rounded-md bg-zinc-100 dark:bg-zinc-700 py-2 pl-3 pr-10 text-sm text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-1 focus:ring-purple-400"
+                >
+                  {months.map((month) => (
+                    <option key={month.key} value={month.key}>
+                      {monthLabel(month.key)} — {amountToCurrency(month.total)}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDownIcon className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500 dark:text-zinc-400" />
+              </div>
+            </div>
+          )}
+
+          <div className="relative w-fit mx-auto">
+            <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`}>
+              {arcs.map((arc) => (
+                <circle
+                  key={arc.label}
+                  cx={center}
+                  cy={center}
+                  r={R}
+                  fill="none"
+                  stroke={arc.color}
+                  strokeWidth={STROKE}
+                  strokeDasharray={`${arc.dash} ${arc.circumference - arc.dash}`}
+                  transform={`rotate(${arc.startAngle - 90} ${center} ${center})`}
+                />
+              ))}
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-2">
+              <span className="text-xs text-zinc-500 dark:text-zinc-400 text-center leading-tight">
+                {centerLabel}
+              </span>
+              <span className="text-xl font-bold text-zinc-800 dark:text-zinc-100">
+                {amountToCurrency(total)}
+              </span>
+            </div>
+          </div>
+
+          {activeExpenses.length === 0 ? (
             <p className="text-center text-zinc-500 italic dark:text-zinc-400">
-              Aucune dépense pour le moment.
+              Aucune dépense sur cette période.
             </p>
           ) : (
-            <>
-              <div className="flex rounded-xl bg-zinc-100 dark:bg-zinc-700 p-1">
-                <button
-                  type="button"
-                  onClick={() => setView("total")}
-                  className={`flex-1 rounded-lg py-1.5 text-sm font-medium transition ${
-                    view === "total"
-                      ? "bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-100 shadow"
-                      : "text-zinc-500 dark:text-zinc-400"
-                  }`}
+            <ul className="space-y-2">
+              {arcs.map((arc) => (
+                <li
+                  key={`${selectedMonth || "total"}-${arc.label}`}
+                  className="flex items-center gap-2 text-sm"
                 >
-                  Total
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setView("month")}
-                  className={`flex-1 rounded-lg py-1.5 text-sm font-medium transition ${
-                    view === "month"
-                      ? "bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-100 shadow"
-                      : "text-zinc-500 dark:text-zinc-400"
-                  }`}
-                >
-                  Par mois
-                </button>
-              </div>
-
-              {view === "month" && months.length > 0 && (
-                <div>
-                  <label htmlFor="month-select" className="sr-only">
-                    Choisir le mois à afficher
-                  </label>
-                  <div className="relative">
-                    <select
-                      id="month-select"
-                      value={selectedMonth || ""}
-                      onChange={(e) => setSelectedMonth(e.target.value)}
-                      className="w-full appearance-none rounded-md bg-zinc-100 dark:bg-zinc-700 py-2 pl-3 pr-10 text-sm text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-1 focus:ring-purple-400"
-                    >
-                      {months.map((month) => (
-                        <option key={month.key} value={month.key}>
-                          {monthLabel(month.key)} — {amountToCurrency(month.total)}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDownIcon className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500 dark:text-zinc-400" />
-                  </div>
-                </div>
-              )}
-
-              <div className="relative w-fit mx-auto">
-                <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`}>
-                  {arcs.map((arc) => (
-                    <circle
-                      key={arc.label}
-                      cx={center}
-                      cy={center}
-                      r={R}
-                      fill="none"
-                      stroke={arc.color}
-                      strokeWidth={STROKE}
-                      strokeDasharray={`${arc.dash} ${arc.circumference - arc.dash}`}
-                      transform={`rotate(${arc.startAngle - 90} ${center} ${center})`}
-                    />
-                  ))}
-                </svg>
-                <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-2">
-                  <span className="text-xs text-zinc-500 dark:text-zinc-400 text-center leading-tight">
-                    {centerLabel}
+                  <span
+                    className="size-3 rounded-full shrink-0"
+                    style={{ backgroundColor: arc.color }}
+                  />
+                  <span className="grow truncate text-zinc-700 dark:text-zinc-200">
+                    {arc.label}
                   </span>
-                  <span className="text-xl font-bold text-zinc-800 dark:text-zinc-100">
-                    {amountToCurrency(total)}
+                  <span className="text-zinc-500 dark:text-zinc-400">
+                    {arc.percent.toFixed(1).replace(".", ",")} %
                   </span>
-                </div>
-              </div>
-
-              {activeExpenses.length === 0 ? (
-                <p className="text-center text-zinc-500 italic dark:text-zinc-400">
-                  Aucune dépense sur cette période.
-                </p>
-              ) : (
-                <ul className="space-y-2">
-                  {arcs.map((arc) => (
-                    <li
-                      key={`${selectedMonth || "total"}-${arc.label}`}
-                      className="flex items-center gap-2 text-sm"
-                    >
-                      <span
-                        className="size-3 rounded-full shrink-0"
-                        style={{ backgroundColor: arc.color }}
-                      />
-                      <span className="grow truncate text-zinc-700 dark:text-zinc-200">
-                        {arc.label}
-                      </span>
-                      <span className="text-zinc-500 dark:text-zinc-400">
-                        {arc.percent.toFixed(1).replace(".", ",")} %
-                      </span>
-                      <span className="font-medium text-zinc-800 dark:text-zinc-100">
-                        {amountToCurrency(arc.amount)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </>
+                  <span className="font-medium text-zinc-800 dark:text-zinc-100">
+                    {amountToCurrency(arc.amount)}
+                  </span>
+                </li>
+              ))}
+            </ul>
           )}
-        </div>
+        </>
       )}
     </div>
   );
